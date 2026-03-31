@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학생 일괄 등록기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <div class="mx-auto max-w-4xl p-6">
+    <div class="rounded-3xl bg-white p-6 shadow-sm border border-slate-200">
+      <h1 class="text-2xl font-bold">학생 일괄 등록기</h1>
+      <p class="mt-2 text-sm text-slate-600">업로드 대상: 학생명렬표 기준 159명</p>
+
+      <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-sm leading-7 text-slate-700">
+        <div>1. 아래 코드에서 <b>FIREBASE_CONFIG</b>를 네 메인 웹과 똑같이 넣기</div>
+        <div>2. 이 파일을 브라우저에서 열기</div>
+        <div>3. Google 로그인</div>
+        <div>4. <b>학생 159명 등록 시작</b> 버튼 누르기</div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button id="loginBtn" class="rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white">Google 로그인</button>
+        <button id="importBtn" class="rounded-2xl bg-blue-600 px-4 py-3 text-sm font-medium text-white" disabled>학생 159명 등록 시작</button>
+        <button id="checkBtn" class="rounded-2xl bg-slate-200 px-4 py-3 text-sm font-medium text-slate-800" disabled>등록 개수 확인</button>
+      </div>
+
+      <div id="status" class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">대기 중</div>
+
+      <details class="mt-6">
+        <summary class="cursor-pointer text-sm font-semibold text-slate-700">등록 대상 미리보기</summary>
+        <pre class="mt-3 max-h-96 overflow-auto rounded-2xl bg-slate-950 p-4 text-xs text-slate-100">[
+  {
+    "docId": "g2-c1-n01-강한별",
+    "grade": 2,
+    "class": 1,
+    "number": 1,
+    "name": "강한별",
+    "displayName": "2-1 강한별",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n02-고재용",
+    "grade": 2,
+    "class": 1,
+    "number": 2,
+    "name": "고재용",
+    "displayName": "2-1 고재용",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n03-곽찬휘",
+    "grade": 2,
+    "class": 1,
+    "number": 3,
+    "name": "곽찬휘",
+    "displayName": "2-1 곽찬휘",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n04-권우빈",
+    "grade": 2,
+    "class": 1,
+    "number": 4,
+    "name": "권우빈",
+    "displayName": "2-1 권우빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n05-김도영",
+    "grade": 2,
+    "class": 1,
+    "number": 5,
+    "name": "김도영",
+    "displayName": "2-1 김도영",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n06-김동원",
+    "grade": 2,
+    "class": 1,
+    "number": 6,
+    "name": "김동원",
+    "displayName": "2-1 김동원",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n07-김래현",
+    "grade": 2,
+    "class": 1,
+    "number": 7,
+    "name": "김래현",
+    "displayName": "2-1 김래현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n08-김민규",
+    "grade": 2,
+    "class": 1,
+    "number": 8,
+    "name": "김민규",
+    "displayName": "2-1 김민규",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n09-김선하",
+    "grade": 2,
+    "class": 1,
+    "number": 9,
+    "name": "김선하",
+    "displayName": "2-1 김선하",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n10-김시원",
+    "grade": 2,
+    "class": 1,
+    "number": 10,
+    "name": "김시원",
+    "displayName": "2-1 김시원",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n11-김우영",
+    "grade": 2,
+    "class": 1,
+    "number": 11,
+    "name": "김우영",
+    "displayName": "2-1 김우영",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n12-김태권",
+    "grade": 2,
+    "class": 1,
+    "number": 12,
+    "name": "김태권",
+    "displayName": "2-1 김태권",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n13-김혜진",
+    "grade": 2,
+    "class": 1,
+    "number": 13,
+    "name": "김혜진",
+    "displayName": "2-1 김혜진",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n14-박시현",
+    "grade": 2,
+    "class": 1,
+    "number": 14,
+    "name": "박시현",
+    "displayName": "2-1 박시현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n15-박주하",
+    "grade": 2,
+    "class": 1,
+    "number": 15,
+    "name": "박주하",
+    "displayName": "2-1 박주하",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n16-박준호",
+    "grade": 2,
+    "class": 1,
+    "number": 16,
+    "name": "박준호",
+    "displayName": "2-1 박준호",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n17-손유민",
+    "grade": 2,
+    "class": 1,
+    "number": 17,
+    "name": "손유민",
+    "displayName": "2-1 손유민",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n18-송승현",
+    "grade": 2,
+    "class": 1,
+    "number": 18,
+    "name": "송승현",
+    "displayName": "2-1 송승현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n19-송하은",
+    "grade": 2,
+    "class": 1,
+    "number": 19,
+    "name": "송하은",
+    "displayName": "2-1 송하은",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n20-이성빈",
+    "grade": 2,
+    "class": 1,
+    "number": 20,
+    "name": "이성빈",
+    "displayName": "2-1 이성빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n21-이유림",
+    "grade": 2,
+    "class": 1,
+    "number": 21,
+    "name": "이유림",
+    "displayName": "2-1 이유림",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n22-정현수",
+    "grade": 2,
+    "class": 1,
+    "number": 22,
+    "name": "정현수",
+    "displayName": "2-1 정현수",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n23-최승윤",
+    "grade": 2,
+    "class": 1,
+    "number": 23,
+    "name": "최승윤",
+    "displayName": "2-1 최승윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n24-최은솔",
+    "grade": 2,
+    "class": 1,
+    "number": 24,
+    "name": "최은솔",
+    "displayName": "2-1 최은솔",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n25-최지현",
+    "grade": 2,
+    "class": 1,
+    "number": 25,
+    "name": "최지현",
+    "displayName": "2-1 최지현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n26-최현빈",
+    "grade": 2,
+    "class": 1,
+    "number": 26\n... 생략 ...</pre>
+      </details>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDocs,
+      collection,
+      query,
+      where,
+      limit,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBtlfCHgDEwVGnBy8rFj3Byi4XYy8RsgVo",
+      authDomain: "student-incident-report-9d85e.firebaseapp.com",
+      projectId: "student-incident-report-9d85e",
+      storageBucket: "student-incident-report-9d85e.firebasestorage.app",
+      messagingSenderId: "846776891019",
+      appId: "1:846776891019:web:042ca5fc287f46357d068e",
+    };
+
+    const STUDENTS = [
+  {
+    "docId": "g2-c1-n01-강한별",
+    "grade": 2,
+    "class": 1,
+    "number": 1,
+    "name": "강한별",
+    "displayName": "2-1 강한별",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n02-고재용",
+    "grade": 2,
+    "class": 1,
+    "number": 2,
+    "name": "고재용",
+    "displayName": "2-1 고재용",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n03-곽찬휘",
+    "grade": 2,
+    "class": 1,
+    "number": 3,
+    "name": "곽찬휘",
+    "displayName": "2-1 곽찬휘",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n04-권우빈",
+    "grade": 2,
+    "class": 1,
+    "number": 4,
+    "name": "권우빈",
+    "displayName": "2-1 권우빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n05-김도영",
+    "grade": 2,
+    "class": 1,
+    "number": 5,
+    "name": "김도영",
+    "displayName": "2-1 김도영",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n06-김동원",
+    "grade": 2,
+    "class": 1,
+    "number": 6,
+    "name": "김동원",
+    "displayName": "2-1 김동원",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n07-김래현",
+    "grade": 2,
+    "class": 1,
+    "number": 7,
+    "name": "김래현",
+    "displayName": "2-1 김래현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n08-김민규",
+    "grade": 2,
+    "class": 1,
+    "number": 8,
+    "name": "김민규",
+    "displayName": "2-1 김민규",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n09-김선하",
+    "grade": 2,
+    "class": 1,
+    "number": 9,
+    "name": "김선하",
+    "displayName": "2-1 김선하",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n10-김시원",
+    "grade": 2,
+    "class": 1,
+    "number": 10,
+    "name": "김시원",
+    "displayName": "2-1 김시원",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n11-김우영",
+    "grade": 2,
+    "class": 1,
+    "number": 11,
+    "name": "김우영",
+    "displayName": "2-1 김우영",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n12-김태권",
+    "grade": 2,
+    "class": 1,
+    "number": 12,
+    "name": "김태권",
+    "displayName": "2-1 김태권",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n13-김혜진",
+    "grade": 2,
+    "class": 1,
+    "number": 13,
+    "name": "김혜진",
+    "displayName": "2-1 김혜진",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n14-박시현",
+    "grade": 2,
+    "class": 1,
+    "number": 14,
+    "name": "박시현",
+    "displayName": "2-1 박시현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n15-박주하",
+    "grade": 2,
+    "class": 1,
+    "number": 15,
+    "name": "박주하",
+    "displayName": "2-1 박주하",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n16-박준호",
+    "grade": 2,
+    "class": 1,
+    "number": 16,
+    "name": "박준호",
+    "displayName": "2-1 박준호",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n17-손유민",
+    "grade": 2,
+    "class": 1,
+    "number": 17,
+    "name": "손유민",
+    "displayName": "2-1 손유민",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n18-송승현",
+    "grade": 2,
+    "class": 1,
+    "number": 18,
+    "name": "송승현",
+    "displayName": "2-1 송승현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n19-송하은",
+    "grade": 2,
+    "class": 1,
+    "number": 19,
+    "name": "송하은",
+    "displayName": "2-1 송하은",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n20-이성빈",
+    "grade": 2,
+    "class": 1,
+    "number": 20,
+    "name": "이성빈",
+    "displayName": "2-1 이성빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n21-이유림",
+    "grade": 2,
+    "class": 1,
+    "number": 21,
+    "name": "이유림",
+    "displayName": "2-1 이유림",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n22-정현수",
+    "grade": 2,
+    "class": 1,
+    "number": 22,
+    "name": "정현수",
+    "displayName": "2-1 정현수",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n23-최승윤",
+    "grade": 2,
+    "class": 1,
+    "number": 23,
+    "name": "최승윤",
+    "displayName": "2-1 최승윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n24-최은솔",
+    "grade": 2,
+    "class": 1,
+    "number": 24,
+    "name": "최은솔",
+    "displayName": "2-1 최은솔",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n25-최지현",
+    "grade": 2,
+    "class": 1,
+    "number": 25,
+    "name": "최지현",
+    "displayName": "2-1 최지현",
+    "active": true
+  },
+  {
+    "docId": "g2-c1-n26-최현빈",
+    "grade": 2,
+    "class": 1,
+    "number": 26,
+    "name": "최현빈",
+    "displayName": "2-1 최현빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n01-고한준",
+    "grade": 2,
+    "class": 2,
+    "number": 1,
+    "name": "고한준",
+    "displayName": "2-2 고한준",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n02-권지훈",
+    "grade": 2,
+    "class": 2,
+    "number": 2,
+    "name": "권지훈",
+    "displayName": "2-2 권지훈",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n03-권현지",
+    "grade": 2,
+    "class": 2,
+    "number": 3,
+    "name": "권현지",
+    "displayName": "2-2 권현지",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n04-김건모",
+    "grade": 2,
+    "class": 2,
+    "number": 4,
+    "name": "김건모",
+    "displayName": "2-2 김건모",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n05-김규빈",
+    "grade": 2,
+    "class": 2,
+    "number": 5,
+    "name": "김규빈",
+    "displayName": "2-2 김규빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n06-김도윤",
+    "grade": 2,
+    "class": 2,
+    "number": 6,
+    "name": "김도윤",
+    "displayName": "2-2 김도윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n07-김세윤",
+    "grade": 2,
+    "class": 2,
+    "number": 7,
+    "name": "김세윤",
+    "displayName": "2-2 김세윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n08-김윤슬",
+    "grade": 2,
+    "class": 2,
+    "number": 8,
+    "name": "김윤슬",
+    "displayName": "2-2 김윤슬",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n09-김주아",
+    "grade": 2,
+    "class": 2,
+    "number": 9,
+    "name": "김주아",
+    "displayName": "2-2 김주아",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n10-남건우",
+    "grade": 2,
+    "class": 2,
+    "number": 10,
+    "name": "남건우",
+    "displayName": "2-2 남건우",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n11-박관형",
+    "grade": 2,
+    "class": 2,
+    "number": 11,
+    "name": "박관형",
+    "displayName": "2-2 박관형",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n12-박소현",
+    "grade": 2,
+    "class": 2,
+    "number": 12,
+    "name": "박소현",
+    "displayName": "2-2 박소현",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n13-박시현",
+    "grade": 2,
+    "class": 2,
+    "number": 13,
+    "name": "박시현",
+    "displayName": "2-2 박시현",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n14-서한규",
+    "grade": 2,
+    "class": 2,
+    "number": 14,
+    "name": "서한규",
+    "displayName": "2-2 서한규",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n15-송윤지",
+    "grade": 2,
+    "class": 2,
+    "number": 15,
+    "name": "송윤지",
+    "displayName": "2-2 송윤지",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n16-이윤제",
+    "grade": 2,
+    "class": 2,
+    "number": 16,
+    "name": "이윤제",
+    "displayName": "2-2 이윤제",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n17-이현호",
+    "grade": 2,
+    "class": 2,
+    "number": 17,
+    "name": "이현호",
+    "displayName": "2-2 이현호",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n18-이혜정",
+    "grade": 2,
+    "class": 2,
+    "number": 18,
+    "name": "이혜정",
+    "displayName": "2-2 이혜정",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n19-장수빈",
+    "grade": 2,
+    "class": 2,
+    "number": 19,
+    "name": "장수빈",
+    "displayName": "2-2 장수빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n20-정시욱",
+    "grade": 2,
+    "class": 2,
+    "number": 20,
+    "name": "정시욱",
+    "displayName": "2-2 정시욱",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n21-조아림",
+    "grade": 2,
+    "class": 2,
+    "number": 21,
+    "name": "조아림",
+    "displayName": "2-2 조아림",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n22-최민재",
+    "grade": 2,
+    "class": 2,
+    "number": 22,
+    "name": "최민재",
+    "displayName": "2-2 최민재",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n23-최선",
+    "grade": 2,
+    "class": 2,
+    "number": 23,
+    "name": "최선",
+    "displayName": "2-2 최선",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n24-최세월",
+    "grade": 2,
+    "class": 2,
+    "number": 24,
+    "name": "최세월",
+    "displayName": "2-2 최세월",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n25-최준우",
+    "grade": 2,
+    "class": 2,
+    "number": 25,
+    "name": "최준우",
+    "displayName": "2-2 최준우",
+    "active": true
+  },
+  {
+    "docId": "g2-c2-n26-LI PAVEL",
+    "grade": 2,
+    "class": 2,
+    "number": 26,
+    "name": "LI PAVEL",
+    "displayName": "2-2 LI PAVEL",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n01-김대운",
+    "grade": 2,
+    "class": 3,
+    "number": 1,
+    "name": "김대운",
+    "displayName": "2-3 김대운",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n02-김도협",
+    "grade": 2,
+    "class": 3,
+    "number": 2,
+    "name": "김도협",
+    "displayName": "2-3 김도협",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n03-김서호",
+    "grade": 2,
+    "class": 3,
+    "number": 3,
+    "name": "김서호",
+    "displayName": "2-3 김서호",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n04-김선재",
+    "grade": 2,
+    "class": 3,
+    "number": 4,
+    "name": "김선재",
+    "displayName": "2-3 김선재",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n05-김시온",
+    "grade": 2,
+    "class": 3,
+    "number": 5,
+    "name": "김시온",
+    "displayName": "2-3 김시온",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n06-김예나",
+    "grade": 2,
+    "class": 3,
+    "number": 6,
+    "name": "김예나",
+    "displayName": "2-3 김예나",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n07-김윤섭",
+    "grade": 2,
+    "class": 3,
+    "number": 7,
+    "name": "김윤섭",
+    "displayName": "2-3 김윤섭",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n08-김지아",
+    "grade": 2,
+    "class": 3,
+    "number": 8,
+    "name": "김지아",
+    "displayName": "2-3 김지아",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n09-김지호",
+    "grade": 2,
+    "class": 3,
+    "number": 9,
+    "name": "김지호",
+    "displayName": "2-3 김지호",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n10-김진혁",
+    "grade": 2,
+    "class": 3,
+    "number": 10,
+    "name": "김진혁",
+    "displayName": "2-3 김진혁",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n11-김하람",
+    "grade": 2,
+    "class": 3,
+    "number": 11,
+    "name": "김하람",
+    "displayName": "2-3 김하람",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n12-민세혁",
+    "grade": 2,
+    "class": 3,
+    "number": 12,
+    "name": "민세혁",
+    "displayName": "2-3 민세혁",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n13-박서진",
+    "grade": 2,
+    "class": 3,
+    "number": 13,
+    "name": "박서진",
+    "displayName": "2-3 박서진",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n14-박하온",
+    "grade": 2,
+    "class": 3,
+    "number": 14,
+    "name": "박하온",
+    "displayName": "2-3 박하온",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n15-신채헌",
+    "grade": 2,
+    "class": 3,
+    "number": 15,
+    "name": "신채헌",
+    "displayName": "2-3 신채헌",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n16-안채휘",
+    "grade": 2,
+    "class": 3,
+    "number": 16,
+    "name": "안채휘",
+    "displayName": "2-3 안채휘",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n17-염다희",
+    "grade": 2,
+    "class": 3,
+    "number": 17,
+    "name": "염다희",
+    "displayName": "2-3 염다희",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n18-오운기",
+    "grade": 2,
+    "class": 3,
+    "number": 18,
+    "name": "오운기",
+    "displayName": "2-3 오운기",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n19-원지호",
+    "grade": 2,
+    "class": 3,
+    "number": 19,
+    "name": "원지호",
+    "displayName": "2-3 원지호",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n20-장윤하",
+    "grade": 2,
+    "class": 3,
+    "number": 20,
+    "name": "장윤하",
+    "displayName": "2-3 장윤하",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n21-진상준",
+    "grade": 2,
+    "class": 3,
+    "number": 21,
+    "name": "진상준",
+    "displayName": "2-3 진상준",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n22-최시훈",
+    "grade": 2,
+    "class": 3,
+    "number": 22,
+    "name": "최시훈",
+    "displayName": "2-3 최시훈",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n23-최연재",
+    "grade": 2,
+    "class": 3,
+    "number": 23,
+    "name": "최연재",
+    "displayName": "2-3 최연재",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n24-최연하",
+    "grade": 2,
+    "class": 3,
+    "number": 24,
+    "name": "최연하",
+    "displayName": "2-3 최연하",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n25-최은해",
+    "grade": 2,
+    "class": 3,
+    "number": 25,
+    "name": "최은해",
+    "displayName": "2-3 최은해",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n26-최현이",
+    "grade": 2,
+    "class": 3,
+    "number": 26,
+    "name": "최현이",
+    "displayName": "2-3 최현이",
+    "active": true
+  },
+  {
+    "docId": "g2-c3-n27-홍석윤",
+    "grade": 2,
+    "class": 3,
+    "number": 27,
+    "name": "홍석윤",
+    "displayName": "2-3 홍석윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n01-고은정",
+    "grade": 2,
+    "class": 4,
+    "number": 1,
+    "name": "고은정",
+    "displayName": "2-4 고은정",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n02-김건효",
+    "grade": 2,
+    "class": 4,
+    "number": 2,
+    "name": "김건효",
+    "displayName": "2-4 김건효",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n03-김규리",
+    "grade": 2,
+    "class": 4,
+    "number": 3,
+    "name": "김규리",
+    "displayName": "2-4 김규리",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n04-김나연",
+    "grade": 2,
+    "class": 4,
+    "number": 4,
+    "name": "김나연",
+    "displayName": "2-4 김나연",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n05-김도훈",
+    "grade": 2,
+    "class": 4,
+    "number": 5,
+    "name": "김도훈",
+    "displayName": "2-4 김도훈",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n06-김민영",
+    "grade": 2,
+    "class": 4,
+    "number": 6,
+    "name": "김민영",
+    "displayName": "2-4 김민영",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n07-김서진",
+    "grade": 2,
+    "class": 4,
+    "number": 7,
+    "name": "김서진",
+    "displayName": "2-4 김서진",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n08-김서현",
+    "grade": 2,
+    "class": 4,
+    "number": 8,
+    "name": "김서현",
+    "displayName": "2-4 김서현",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n09-김승연",
+    "grade": 2,
+    "class": 4,
+    "number": 9,
+    "name": "김승연",
+    "displayName": "2-4 김승연",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n10-김시우",
+    "grade": 2,
+    "class": 4,
+    "number": 10,
+    "name": "김시우",
+    "displayName": "2-4 김시우",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n11-김예은",
+    "grade": 2,
+    "class": 4,
+    "number": 11,
+    "name": "김예은",
+    "displayName": "2-4 김예은",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n12-김인우",
+    "grade": 2,
+    "class": 4,
+    "number": 12,
+    "name": "김인우",
+    "displayName": "2-4 김인우",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n13-김준성",
+    "grade": 2,
+    "class": 4,
+    "number": 13,
+    "name": "김준성",
+    "displayName": "2-4 김준성",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n14-김지우",
+    "grade": 2,
+    "class": 4,
+    "number": 14,
+    "name": "김지우",
+    "displayName": "2-4 김지우",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n15-김하람",
+    "grade": 2,
+    "class": 4,
+    "number": 15,
+    "name": "김하람",
+    "displayName": "2-4 김하람",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n16-김효진",
+    "grade": 2,
+    "class": 4,
+    "number": 16,
+    "name": "김효진",
+    "displayName": "2-4 김효진",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n17-박병권",
+    "grade": 2,
+    "class": 4,
+    "number": 17,
+    "name": "박병권",
+    "displayName": "2-4 박병권",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n18-서륜관",
+    "grade": 2,
+    "class": 4,
+    "number": 18,
+    "name": "서륜관",
+    "displayName": "2-4 서륜관",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n19-송민준",
+    "grade": 2,
+    "class": 4,
+    "number": 19,
+    "name": "송민준",
+    "displayName": "2-4 송민준",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n20-송우주",
+    "grade": 2,
+    "class": 4,
+    "number": 20,
+    "name": "송우주",
+    "displayName": "2-4 송우주",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n21-안지원",
+    "grade": 2,
+    "class": 4,
+    "number": 21,
+    "name": "안지원",
+    "displayName": "2-4 안지원",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n22-이승준",
+    "grade": 2,
+    "class": 4,
+    "number": 22,
+    "name": "이승준",
+    "displayName": "2-4 이승준",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n23-이연우",
+    "grade": 2,
+    "class": 4,
+    "number": 23,
+    "name": "이연우",
+    "displayName": "2-4 이연우",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n24-이채원",
+    "grade": 2,
+    "class": 4,
+    "number": 24,
+    "name": "이채원",
+    "displayName": "2-4 이채원",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n25-조나단",
+    "grade": 2,
+    "class": 4,
+    "number": 25,
+    "name": "조나단",
+    "displayName": "2-4 조나단",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n26-최민관",
+    "grade": 2,
+    "class": 4,
+    "number": 26,
+    "name": "최민관",
+    "displayName": "2-4 최민관",
+    "active": true
+  },
+  {
+    "docId": "g2-c4-n27-최현서",
+    "grade": 2,
+    "class": 4,
+    "number": 27,
+    "name": "최현서",
+    "displayName": "2-4 최현서",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n01-강동욱",
+    "grade": 2,
+    "class": 5,
+    "number": 1,
+    "name": "강동욱",
+    "displayName": "2-5 강동욱",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n02-권도훈",
+    "grade": 2,
+    "class": 5,
+    "number": 2,
+    "name": "권도훈",
+    "displayName": "2-5 권도훈",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n03-김나연",
+    "grade": 2,
+    "class": 5,
+    "number": 3,
+    "name": "김나연",
+    "displayName": "2-5 김나연",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n04-김나윤",
+    "grade": 2,
+    "class": 5,
+    "number": 4,
+    "name": "김나윤",
+    "displayName": "2-5 김나윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n05-김도영",
+    "grade": 2,
+    "class": 5,
+    "number": 5,
+    "name": "김도영",
+    "displayName": "2-5 김도영",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n06-김민지",
+    "grade": 2,
+    "class": 5,
+    "number": 6,
+    "name": "김민지",
+    "displayName": "2-5 김민지",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n07-김태민",
+    "grade": 2,
+    "class": 5,
+    "number": 7,
+    "name": "김태민",
+    "displayName": "2-5 김태민",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n08-민경준",
+    "grade": 2,
+    "class": 5,
+    "number": 8,
+    "name": "민경준",
+    "displayName": "2-5 민경준",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n09-박우빈",
+    "grade": 2,
+    "class": 5,
+    "number": 9,
+    "name": "박우빈",
+    "displayName": "2-5 박우빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n10-박주연",
+    "grade": 2,
+    "class": 5,
+    "number": 10,
+    "name": "박주연",
+    "displayName": "2-5 박주연",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n11-박준호",
+    "grade": 2,
+    "class": 5,
+    "number": 11,
+    "name": "박준호",
+    "displayName": "2-5 박준호",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n12-신예리",
+    "grade": 2,
+    "class": 5,
+    "number": 12,
+    "name": "신예리",
+    "displayName": "2-5 신예리",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n13-안효승",
+    "grade": 2,
+    "class": 5,
+    "number": 13,
+    "name": "안효승",
+    "displayName": "2-5 안효승",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n14-이산",
+    "grade": 2,
+    "class": 5,
+    "number": 14,
+    "name": "이산",
+    "displayName": "2-5 이산",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n15-이연우",
+    "grade": 2,
+    "class": 5,
+    "number": 15,
+    "name": "이연우",
+    "displayName": "2-5 이연우",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n16-이윤준",
+    "grade": 2,
+    "class": 5,
+    "number": 16,
+    "name": "이윤준",
+    "displayName": "2-5 이윤준",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n17-이은석",
+    "grade": 2,
+    "class": 5,
+    "number": 17,
+    "name": "이은석",
+    "displayName": "2-5 이은석",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n18-이지욱",
+    "grade": 2,
+    "class": 5,
+    "number": 18,
+    "name": "이지욱",
+    "displayName": "2-5 이지욱",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n19-이하진",
+    "grade": 2,
+    "class": 5,
+    "number": 19,
+    "name": "이하진",
+    "displayName": "2-5 이하진",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n20-임소율",
+    "grade": 2,
+    "class": 5,
+    "number": 20,
+    "name": "임소율",
+    "displayName": "2-5 임소율",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n21-임소현",
+    "grade": 2,
+    "class": 5,
+    "number": 21,
+    "name": "임소현",
+    "displayName": "2-5 임소현",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n22-임주원",
+    "grade": 2,
+    "class": 5,
+    "number": 22,
+    "name": "임주원",
+    "displayName": "2-5 임주원",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n23-장성훈",
+    "grade": 2,
+    "class": 5,
+    "number": 23,
+    "name": "장성훈",
+    "displayName": "2-5 장성훈",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n24-전예성",
+    "grade": 2,
+    "class": 5,
+    "number": 24,
+    "name": "전예성",
+    "displayName": "2-5 전예성",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n25-정보영",
+    "grade": 2,
+    "class": 5,
+    "number": 25,
+    "name": "정보영",
+    "displayName": "2-5 정보영",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n26-조성윤",
+    "grade": 2,
+    "class": 5,
+    "number": 26,
+    "name": "조성윤",
+    "displayName": "2-5 조성윤",
+    "active": true
+  },
+  {
+    "docId": "g2-c5-n27-최라영",
+    "grade": 2,
+    "class": 5,
+    "number": 27,
+    "name": "최라영",
+    "displayName": "2-5 최라영",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n01-권수혁",
+    "grade": 2,
+    "class": 6,
+    "number": 1,
+    "name": "권수혁",
+    "displayName": "2-6 권수혁",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n02-김가빈",
+    "grade": 2,
+    "class": 6,
+    "number": 2,
+    "name": "김가빈",
+    "displayName": "2-6 김가빈",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n03-김량극",
+    "grade": 2,
+    "class": 6,
+    "number": 3,
+    "name": "김량극",
+    "displayName": "2-6 김량극",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n04-김범현",
+    "grade": 2,
+    "class": 6,
+    "number": 4,
+    "name": "김범현",
+    "displayName": "2-6 김범현",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n05-김선유",
+    "grade": 2,
+    "class": 6,
+    "number": 5,
+    "name": "김선유",
+    "displayName": "2-6 김선유",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n06-김현서",
+    "grade": 2,
+    "class": 6,
+    "number": 6,
+    "name": "김현서",
+    "displayName": "2-6 김현서",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n07-김환",
+    "grade": 2,
+    "class": 6,
+    "number": 7,
+    "name": "김환",
+    "displayName": "2-6 김환",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n08-문수지",
+    "grade": 2,
+    "class": 6,
+    "number": 8,
+    "name": "문수지",
+    "displayName": "2-6 문수지",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n09-박기범",
+    "grade": 2,
+    "class": 6,
+    "number": 9,
+    "name": "박기범",
+    "displayName": "2-6 박기범",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n10-박동현",
+    "grade": 2,
+    "class": 6,
+    "number": 10,
+    "name": "박동현",
+    "displayName": "2-6 박동현",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n11-박시현",
+    "grade": 2,
+    "class": 6,
+    "number": 11,
+    "name": "박시현",
+    "displayName": "2-6 박시현",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n12-박종혁",
+    "grade": 2,
+    "class": 6,
+    "number": 12,
+    "name": "박종혁",
+    "displayName": "2-6 박종혁",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n13-박진우",
+    "grade": 2,
+    "class": 6,
+    "number": 13,
+    "name": "박진우",
+    "displayName": "2-6 박진우",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n14-박희승",
+    "grade": 2,
+    "class": 6,
+    "number": 14,
+    "name": "박희승",
+    "displayName": "2-6 박희승",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n15-변지율",
+    "grade": 2,
+    "class": 6,
+    "number": 15,
+    "name": "변지율",
+    "displayName": "2-6 변지율",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n16-유효진",
+    "grade": 2,
+    "class": 6,
+    "number": 16,
+    "name": "유효진",
+    "displayName": "2-6 유효진",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n17-장도현",
+    "grade": 2,
+    "class": 6,
+    "number": 17,
+    "name": "장도현",
+    "displayName": "2-6 장도현",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n18-장채우",
+    "grade": 2,
+    "class": 6,
+    "number": 18,
+    "name": "장채우",
+    "displayName": "2-6 장채우",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n19-장하성",
+    "grade": 2,
+    "class": 6,
+    "number": 19,
+    "name": "장하성",
+    "displayName": "2-6 장하성",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n20-주찬양",
+    "grade": 2,
+    "class": 6,
+    "number": 20,
+    "name": "주찬양",
+    "displayName": "2-6 주찬양",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n21-최가영",
+    "grade": 2,
+    "class": 6,
+    "number": 21,
+    "name": "최가영",
+    "displayName": "2-6 최가영",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n22-최아현",
+    "grade": 2,
+    "class": 6,
+    "number": 22,
+    "name": "최아현",
+    "displayName": "2-6 최아현",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n23-최예성",
+    "grade": 2,
+    "class": 6,
+    "number": 23,
+    "name": "최예성",
+    "displayName": "2-6 최예성",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n24-최종민",
+    "grade": 2,
+    "class": 6,
+    "number": 24,
+    "name": "최종민",
+    "displayName": "2-6 최종민",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n25-허승희",
+    "grade": 2,
+    "class": 6,
+    "number": 25,
+    "name": "허승희",
+    "displayName": "2-6 허승희",
+    "active": true
+  },
+  {
+    "docId": "g2-c6-n28-이도훈",
+    "grade": 2,
+    "class": 6,
+    "number": 28,
+    "name": "이도훈",
+    "displayName": "2-6 이도훈",
+    "active": true
+  }
+];
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    const loginBtn = document.getElementById("loginBtn");
+    const importBtn = document.getElementById("importBtn");
+    const checkBtn = document.getElementById("checkBtn");
+    const statusBox = document.getElementById("status");
+
+    function setStatus(message) {
+      statusBox.textContent = message;
+      console.log(message);
+    }
+
+    async function checkAuthorizedTeacher(email) {
+      const q = query(
+        collection(db, "authorizedTeachers"),
+        where("email", "==", String(email || "").trim().toLowerCase()),
+        where("active", "==", true),
+        limit(1)
+      );
+      const snap = await getDocs(q);
+      return !snap.empty;
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        console.error(error);
+        setStatus("로그인 실패: " + (error?.message || error));
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        importBtn.disabled = true;
+        checkBtn.disabled = true;
+        setStatus("로그인 필요");
+        return;
+      }
+
+      try {
+        const ok = await checkAuthorizedTeacher(user.email);
+        if (!ok) {
+          importBtn.disabled = true;
+          checkBtn.disabled = true;
+          setStatus(`허용되지 않은 계정: ${user.email}`);
+          return;
+        }
+
+        importBtn.disabled = false;
+        checkBtn.disabled = false;
+        setStatus(`로그인 완료: ${user.email} / 등록 준비 완료`);
+      } catch (error) {
+        console.error(error);
+        setStatus("권한 확인 실패: " + (error?.message || error));
+      }
+    });
+
+    importBtn.addEventListener("click", async () => {
+      try {
+        importBtn.disabled = true;
+        setStatus(`등록 시작... 총 ${STUDENTS.length}명`);
+
+        const batch = writeBatch(db);
+
+        for (const student of STUDENTS) {
+          const ref = doc(db, "students", student.docId);
+          batch.set(ref, student, { merge: true });
+        }
+
+        await batch.commit();
+        setStatus(`등록 완료! 총 ${STUDENTS.length}명 업로드/갱신 완료`);
+        checkBtn.disabled = false;
+      } catch (error) {
+        console.error(error);
+        setStatus("등록 실패: " + (error?.message || error));
+      } finally {
+        importBtn.disabled = false;
+      }
+    });
+
+    checkBtn.addEventListener("click", async () => {
+      try {
+        const snap = await getDocs(collection(db, "students"));
+        setStatus(`현재 students 컬렉션 문서 수: ${snap.size}개`);
+      } catch (error) {
+        console.error(error);
+        setStatus("개수 확인 실패: " + (error?.message || error));
+      }
+    });
+  </script>
+</body>
+</html>
